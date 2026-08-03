@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --primary: 221 83% 53%; /* #2563EB */
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 184 80% 36%; /* #0D9488 */
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 210 40% 92%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: 221 83% 53%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 210 40% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 215 90% 30%;
+    
+    --radius: 0.75rem;
+    --chart-1: 221 83% 53%;
+    --chart-2: 184 80% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 72% 51%;
+    --chart-5: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%; /* Deepest Navy/Midnight */
+    --foreground: 210 40% 98%;
+    
+    --card: 222.2 84% 7%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222.2 84% 7%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 217 91% 60%; /* Bright blue */
+    --primary-foreground: 222.2 47.4% 11.2%;
+    
+    --secondary: 175 75% 45%; /* Electric Teal */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 217 91% 60%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222.2 47.4% 11.2%;
+
+    --success: 142 72% 29%;
+    --success-foreground: 210 40% 98%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 174 72% 46%;
+    --chart-3: 43 96% 62%;
+    --chart-4: 0 84% 68%;
+    --chart-5: 258 90% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  @apply bg-card/60 backdrop-blur-md border border-border/50 shadow-lg;
+}
+
+.glass-panel-hover {
+  @apply hover:bg-card/85 transition-all duration-300 hover:border-primary/30 hover:shadow-primary/5;
+}
+
+/* Custom Scrollbar for sleek UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/35;
+}
+
+/* Glowing Neon Elements */
+.glow-teal {
+  box-shadow: 0 0 15px rgba(20, 184, 166, 0.15);
+}
+.glow-gold {
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.15);
+}
+.glow-red {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+}
+
+/* Quick Animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
